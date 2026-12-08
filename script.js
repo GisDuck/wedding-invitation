@@ -148,7 +148,7 @@ async function loadLowerSection() {
     }
     await loadRestScript();
     let start = FIRST_SECTION_END;
-    for (const end of [2488, 3732, 4354]) {
+    for (const end of [2488, 3662, Infinity]) {
       const images = lowerImages.filter(img => imageTop(img) >= start && imageTop(img) < end);
       for (const img of images) {
         if (!img.hasAttribute('src')) {
@@ -157,8 +157,8 @@ async function loadLowerSection() {
       }
       await Promise.all(images.map(imageReady));
       observeSection(start, end);
-      if (end === 4354) {
-        document.documentElement.style.setProperty('--visible-height', '4354px');
+      if (end === Infinity) {
+        document.documentElement.style.setProperty('--visible-height', 'var(--invitation-height)');
         lowerLoader.hidden = true;
       } else {
         lowerLoader.style.top = `${end}px`;
@@ -188,7 +188,7 @@ async function loadFirstSection() {
     requestAnimationFrame(() => {
       document.body.classList.add('ready');
       registerCache();
-      saveAssetsForNextVisit(topImages, ['style.css','script.js?v=5','ornaments-top.js']);
+      saveAssetsForNextVisit(topImages, ['style.css?v=9','script.js?v=6','ornaments-top.js']);
       setTimeout(loadLowerSection, 0);
     });
   } catch(error) {
