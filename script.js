@@ -90,10 +90,14 @@ const observer = new IntersectionObserver(entries => {
   }
 }, {rootMargin:'0px 0px -10% 0px',threshold:0});
 
-function observeSection(isTop) {
+function observeSection(start, end) {
   document.querySelectorAll('.reveal, .ornament').forEach(element => {
-    if ((element.offsetTop < FIRST_SECTION_END) === isTop) observer.observe(element);
+    if (element.offsetTop >= start && element.offsetTop < end) observer.observe(element);
   });
+}
+
+function imageTop(img) {
+  return img.closest('.main-button, .note-button')?.offsetTop ?? img.offsetTop;
 }
 
 async function imageReady(img) {
@@ -138,14 +142,30 @@ function saveAssetsForNextVisit() {
 
 async function loadLowerSection() {
   try {
-    await loadRestScript();
+    // Начинаем запрашивать ближайшие изображения одновременно с файлом снежинок.
     for (const img of lowerImages) {
-      img.src = img.dataset.src || ORNAMENT_REST_DATA[img.dataset.ornament];
+      if (imageTop(img) < 2488 && img.dataset.src) img.src = img.dataset.src;
     }
-    await Promise.all(lowerImages.map(imageReady));
-    document.documentElement.style.setProperty('--visible-height','4354px');
-    lowerLoader.hidden = true;
-    observeSection(false);
+    await loadRestScript();
+    let start = FIRST_SECTION_END;
+    for (const end of [2488, 3732, 4354]) {
+      const images = lowerImages.filter(img => imageTop(img) >= start && imageTop(img) < end);
+      for (const img of images) {
+        if (!img.hasAttribute('src')) {
+          img.src = img.dataset.src || ORNAMENT_REST_DATA[img.dataset.ornament];
+        }
+      }
+      await Promise.all(images.map(imageReady));
+      observeSection(start, end);
+      if (end === 4354) {
+        document.documentElement.style.setProperty('--visible-height', '4354px');
+        lowerLoader.hidden = true;
+      } else {
+        lowerLoader.style.top = `${end}px`;
+        document.documentElement.style.setProperty('--visible-height', `${end + 116}px`);
+      }
+      start = end;
+    }
     saveAssetsForNextVisit();
   } catch (error) {
     lowerLoader.children[1].textContent = 'Не удалось загрузить продолжение. Проверьте соединение.';
@@ -164,7 +184,7 @@ async function loadFirstSection() {
       ...topImages.map(imageReady),
     ]);
     stage.hidden = false;
-    observeSection(true);
+    observeSection(0, FIRST_SECTION_END);
     requestAnimationFrame(() => {
       document.body.classList.add('ready');
       registerCache();
