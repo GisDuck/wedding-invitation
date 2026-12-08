@@ -6,13 +6,18 @@
 :root{--invitation-height:4420px}
 .stage{height:calc(var(--visible-height,1360px) * var(--scale,1));overflow:hidden;display:flex;justify-content:center}.stage[hidden]{display:none}
 .invitation{position:relative;width:440px;height:var(--invitation-height);flex:0 0 440px;transform:scale(var(--scale,1));transform-origin:top center;background:#fffbf0;overflow:hidden;-webkit-text-stroke:1.5px #fffbf0;paint-order:stroke fill}
-.background{position:absolute;inset:0;z-index:0}.background img{position:absolute;left:0;width:440px;height:622px;display:block}
+.background{position:absolute;inset:0;z-index:0;background:#fffbef}.background img{position:absolute;left:0;width:440px;height:622px;display:block}
+/* Join the end of the original ribbon to a turned copy of the same strip. */
+.background-tail{transform:translate(201px,100%) rotate(180deg);transform-origin:top left}
 .ornaments{position:absolute;inset:0;z-index:10;pointer-events:none}.ornament{position:absolute;display:block;object-fit:contain;will-change:transform,opacity}
 .lower-loader{position:absolute;left:0;top:1244px;width:440px;height:116px;z-index:30;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:#fffbf0;color:#ee709a;font:18px Zdravaya,sans-serif;text-align:center}.lower-loader[hidden]{display:none}.lower-loader .spinner{width:30px;height:30px;border-width:3px}.lower-loader button{border:0;border-radius:20px;background:#b0cce9;color:#ee709a;padding:5px 16px;font:16px Zdravaya,sans-serif;cursor:pointer}
 .guest-name{position:absolute;left:32px;top:755px;width:376px;height:36px;margin:0;color:#b0cce9;text-align:center;font:400 30px/36px Zdravaya,sans-serif;white-space:nowrap}
 .hit-area{position:absolute;z-index:4;display:block;border-radius:20px}.hit-area:focus-visible{outline:3px solid #ee709a;outline-offset:2px}body.ready #loading{display:none}
-.main-element,.main-button,.copy,.heading,.small-heading,.note-button{position:absolute;z-index:3}.main-element{display:block}.photo{object-fit:cover;border-radius:4px}.main-button{display:block;width:184px;height:24px;z-index:6}.main-button img{display:block;width:184px;height:24px}
+.main-element,.main-button,.copy,.heading,.small-heading,.note-button{position:absolute;z-index:3}.main-element{display:block}.photo{object-fit:cover;border-radius:4px}.main-button{display:block;width:184px;height:24px}.main-button img{display:block;width:184px;height:24px}
 .guest-name,.copy,.heading,.small-heading{z-index:11}
+.main-button,.note-button{z-index:12}
+.calendar::before{content:"";position:absolute;inset:13px 12px 12px;border-radius:8px;background:#fff}
+.calendar img{position:relative;display:block;width:100%;height:100%}
 .heading,.small-heading,.guest-name{-webkit-text-stroke:2.5px #fffbf0}
 .shine-line{white-space:nowrap}
 .copy{font:400 17px/22px Boingster,cursive;color:#ee709a;text-align:center}
@@ -20,7 +25,7 @@
 .dress-copy{line-height:23px}
 .blue{color:#b0cce9;text-transform:uppercase}.large{font-size:22px;line-height:27px}.heading{margin:0;color:#b0cce9;font:400 30px/1 Zdravaya,sans-serif;text-align:center}.heading-two-lines{line-height:36px}.small-heading{color:#ee709a;font:400 20px/1.3 Zdravaya,sans-serif;text-align:center;text-transform:uppercase}
 .program-entry{margin-bottom:5px}.program-entry:first-child{margin-bottom:4px}.program-entry:last-child{margin-bottom:0}.program-entry span{display:block}.program-entry .large{line-height:24px}.program-entry:first-child span:last-child{line-height:22px}
-.note-button{display:block;z-index:6}.note-button img{display:block;width:100%;height:100%}.note-button:focus-visible,.main-button:focus-visible{outline:3px solid #ee709a;outline-offset:2px}
+.note-button{display:block}.note-button img{display:block;width:100%;height:100%}.note-button:focus-visible,.main-button:focus-visible{outline:3px solid #ee709a;outline-offset:2px}
 @font-face{font-family:Boingster;src:url('assets/Boingster-Regular.ttf') format('truetype');font-display:block}
 @media (prefers-reduced-motion:no-preference){.reveal{opacity:0;transform:translateY(32px);transition:opacity 1.25s ease .65s,transform 1.25s cubic-bezier(.2,.8,.2,1) .65s}.reveal.visible{opacity:1;transform:translateY(0)}.ornament{opacity:0}.ornament.visible{animation:fly-in var(--duration,1.2s) cubic-bezier(.19,1,.22,1) var(--delay,0s) both}@keyframes fly-in{from{opacity:0;transform:translateX(var(--from-x,-180px)) rotate(var(--rotation,-90deg)) scale(.72)}to{opacity:1;transform:translateX(0) rotate(0) scale(1)}}}
 @media (prefers-reduced-motion:reduce){.ornament{opacity:1!important;animation:none!important}}

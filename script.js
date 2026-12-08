@@ -48,13 +48,15 @@ addEventListener('resize', scale, {passive:true});
 
 const topImages = [document.querySelector('img[src="assets/main-group-70.webp"]')];
 const lowerImages = [...document.querySelectorAll('img[data-src]')];
-for (let i = 0; i < 7; i++) {
+const backgroundStripCount = 7;
+const backgroundStripHeight = 622;
+for (let i = 0; i < backgroundStripCount; i++) {
   const img = new Image();
   img.dataset.src = `assets/background-${String(i+1).padStart(2,'0')}.webp`;
   img.alt = '';
   img.width = 440;
-  img.height = 622;
-  img.style.top = `${i*622}px`;
+  img.height = backgroundStripHeight;
+  img.style.top = `${i * backgroundStripHeight}px`;
   img.loading = 'eager';
   if (i < 2) {
     img.fetchPriority = 'high';
@@ -63,6 +65,11 @@ for (let i = 0; i < 7; i++) {
   } else lowerImages.push(img);
   background.append(img);
 }
+const backgroundTail = background.lastElementChild.cloneNode();
+backgroundTail.className = 'background-tail';
+backgroundTail.style.top = `${backgroundStripCount * backgroundStripHeight}px`;
+lowerImages.push(backgroundTail);
+background.append(backgroundTail);
 positions.forEach(([name,x,y,w,h],i) => {
   const img = new Image();
   if (y < FIRST_SECTION_END) {
@@ -97,7 +104,7 @@ function observeSection(start, end) {
 }
 
 function imageTop(img) {
-  return img.closest('.main-button, .note-button')?.offsetTop ?? img.offsetTop;
+  return img.closest('.main-button, .note-button, .calendar')?.offsetTop ?? img.offsetTop;
 }
 
 async function imageReady(img) {
@@ -188,7 +195,7 @@ async function loadFirstSection() {
     requestAnimationFrame(() => {
       document.body.classList.add('ready');
       registerCache();
-      saveAssetsForNextVisit(topImages, ['style.css?v=9','script.js?v=7','ornaments-top.js?v=2']);
+      saveAssetsForNextVisit(topImages, ['style.css?v=10','script.js?v=8','ornaments-top.js?v=2']);
       setTimeout(loadLowerSection, 0);
     });
   } catch(error) {
