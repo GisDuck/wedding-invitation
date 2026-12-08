@@ -58,7 +58,7 @@ for (let i = 0; i < 7; i++) {
 }
 positions.forEach(([name,x,y,w,h],i) => {
   const img = new Image();
-  img.src = `assets/ornament-${name}.webp`;
+  img.src = ORNAMENT_DATA[name];
   img.alt = '';
   img.className = 'ornament';
   img.loading = 'eager';
