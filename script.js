@@ -8,19 +8,19 @@ document.querySelectorAll('[data-link]').forEach(link => {
   link.href = WEDDING_LINKS[link.dataset.link];
 });
 
-// Original 440 × 4354 Figma coordinates. All 44 supplied ornaments are used.
+// Original 440 × 4354 Figma coordinates.
 const positions = [
  ['group-13',375,95,31,27],['group-31',78,21,46,50],
  ['group-32-1',64,1798,36,40],['group-32',34,122,36,40],
  ['group-33',383,336,53,58],['group-34',328,1750,53,58],
- ['group-35',253,105,40,43],['group-36-1',57,1725,31,27],
+ ['group-36-1',57,1725,31,27],
  ['group-36',46,553,31,27],['group-37',25,871,36,40],
  ['group-40',386,2219,31,27],['group-42',338,2550,40,43],
  ['group-43-1',95,2840,31,27],['group-43',384,2617,31,27],
  ['group-48',3,2946,64,70],['group-49',368,3336,64,70],
  ['group-50',349,3846,64,70],['group-51',15,4229,64,70],
  ['group-52',80,4261,42,46],['group-53',-29,172,124,136],
- ['group-54',304,22,182,184],['group-55',24,436,84,92],
+ ['group-54',304,22,182,184],
  ['group-56',341,734,25,27],['group-57',63,1001,31,27],
  ['group-58',28,1645,88,89],['group-59',20,1985,131,136],
  ['group-60',344,3030,92,101],['group-61',86,3410,36,39],
@@ -188,7 +188,7 @@ async function loadFirstSection() {
     requestAnimationFrame(() => {
       document.body.classList.add('ready');
       registerCache();
-      saveAssetsForNextVisit(topImages, ['style.css?v=9','script.js?v=6','ornaments-top.js']);
+      saveAssetsForNextVisit(topImages, ['style.css?v=9','script.js?v=7','ornaments-top.js?v=2']);
       setTimeout(loadLowerSection, 0);
     });
   } catch(error) {
