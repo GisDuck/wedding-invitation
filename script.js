@@ -1,4 +1,4 @@
-const guestCode = new URLSearchParams(window.location.search).get('code');
+const guestCode = new URLSearchParams(window.location.search).get('c');
 const guestHeading = document.querySelector('.guest-name');
 guestHeading.textContent = guestCode && Object.hasOwn(INVITATION_CODES, guestCode)
   ? INVITATION_CODES[guestCode]
@@ -188,7 +188,7 @@ async function loadFirstSection() {
     requestAnimationFrame(() => {
       document.body.classList.add('ready');
       registerCache();
-      saveAssetsForNextVisit(topImages, ['style.css','script.js','ornaments-top.js']);
+      saveAssetsForNextVisit(topImages, ['style.css','script.js?v=5','ornaments-top.js']);
       setTimeout(loadLowerSection, 0);
     });
   } catch(error) {

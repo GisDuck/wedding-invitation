@@ -2,7 +2,21 @@
 
 Откройте `index.html` в браузере либо разместите всю папку на статическом хостинге.
 
-Для именных приглашений изменяйте словарь `INVITATION_CODES` в начале `config.js`. Например, ссылка `index.html?code=vika` покажет «Дорогая Вика!», а `index.html?code=ivan` — «Дорогой Иван!». Если кода нет или его нет в словаре, появится «Дорогой гость!». Код чувствителен к регистру. Остальной текст находится в HTML.
+Для именных приглашений изменяйте словарь `INVITATION_CODES` в начале `config.js`. Сайт читает параметр `c`, например `https://gisduck.github.io/wedding-invitation/?c=z4g` покажет «Дорогая Вика!». Если кода нет или его нет в словаре, появится «Дорогой гость!». Код чувствителен к регистру. Остальной текст находится в HTML.
+
+| Гость | Код | Ссылка |
+| --- | --- | --- |
+| Саня | `pmj` | `https://gisduck.github.io/wedding-invitation/?c=pmj` |
+| Даня | `uww` | `https://gisduck.github.io/wedding-invitation/?c=uww` |
+| Вика | `z4g` | `https://gisduck.github.io/wedding-invitation/?c=z4g` |
+| Ваня | `zi7` | `https://gisduck.github.io/wedding-invitation/?c=zi7` |
+| Катя | `rvw` | `https://gisduck.github.io/wedding-invitation/?c=rvw` |
+| Андрей | `kdq` | `https://gisduck.github.io/wedding-invitation/?c=kdq` |
+| Ислам | `vjv` | `https://gisduck.github.io/wedding-invitation/?c=vjv` |
+| Егор | `9u3` | `https://gisduck.github.io/wedding-invitation/?c=9u3` |
+| Амина | `2u4` | `https://gisduck.github.io/wedding-invitation/?c=2u4` |
+| Лида | `uvt` | `https://gisduck.github.io/wedding-invitation/?c=uvt` |
+| Кирилл | `mxg` | `https://gisduck.github.io/wedding-invitation/?c=mxg` |
 
 Четыре ссылки находятся в начале `config.js` в `WEDDING_LINKS`: `palaceMap`, `restaurantMap`, `flowers` и `photoChat`. Сейчас они ведут на `https://google.com`.
 
