@@ -1,7 +1,7 @@
-// Меняйте ссылки здесь. Пока все четыре ведут на google.com.
+// Меняйте ссылки здесь.
 const WEDDING_LINKS = {
-  palaceMap: 'https://google.com',
-  restaurantMap: 'https://google.com',
+  palaceMap: 'https://yandex.ru/maps/org/dvorets_brakosochetaniya_2/1063007010/',
+  restaurantMap: 'https://yandex.ru/maps/org/bist/133323880888/',
   flowers: 'https://google.com',
   photoChat: 'https://google.com',
 };
