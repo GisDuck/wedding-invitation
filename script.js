@@ -127,12 +127,12 @@ function registerCache() {
   }
 }
 
-function saveAssetsForNextVisit() {
+function saveAssetsForNextVisit(images, extraPaths) {
   if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
-  const urls = [...new Set([...topImages, ...lowerImages]
+  const urls = [...new Set(images
     .map(img => img.currentSrc || img.src)
     .filter(src => src.startsWith(location.origin)))];
-  for (const path of ['style.css','script.js','ornaments-top.js','ornaments-rest.js']) {
+  for (const path of extraPaths) {
     urls.push(new URL(path, location.href).href);
   }
   navigator.serviceWorker.ready.then(registration => {
@@ -166,7 +166,7 @@ async function loadLowerSection() {
       }
       start = end;
     }
-    saveAssetsForNextVisit();
+    saveAssetsForNextVisit(lowerImages, ['ornaments-rest.js']);
   } catch (error) {
     lowerLoader.children[1].textContent = 'Не удалось загрузить продолжение. Проверьте соединение.';
     retryLower.hidden = false;
@@ -188,6 +188,7 @@ async function loadFirstSection() {
     requestAnimationFrame(() => {
       document.body.classList.add('ready');
       registerCache();
+      saveAssetsForNextVisit(topImages, ['style.css','script.js','ornaments-top.js']);
       setTimeout(loadLowerSection, 0);
     });
   } catch(error) {
