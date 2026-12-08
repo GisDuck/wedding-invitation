@@ -39,26 +39,39 @@ const ornaments = document.getElementById('ornaments');
 const stage = document.getElementById('stage');
 const loading = document.getElementById('loading');
 const retry = document.getElementById('retry');
+const lowerLoader = document.getElementById('lower-loader');
+const retryLower = document.getElementById('retry-lower');
+const FIRST_SECTION_END = 1244;
 const scale = () => document.documentElement.style.setProperty('--scale', String(Math.min(innerWidth / 440, 1)));
 scale();
 addEventListener('resize', scale, {passive:true});
 
-const allImages = [...document.querySelectorAll('.main-element, .main-button img, .note-button img')];
+const topImages = [document.querySelector('img[src="assets/main-group-70.webp"]')];
+const lowerImages = [...document.querySelectorAll('img[data-src]')];
 for (let i = 0; i < 7; i++) {
   const img = new Image();
-  img.src = `assets/background-${String(i+1).padStart(2,'0')}.webp`;
+  img.dataset.src = `assets/background-${String(i+1).padStart(2,'0')}.webp`;
   img.alt = '';
   img.width = 440;
   img.height = 622;
   img.style.top = `${i*622}px`;
   img.loading = 'eager';
-  img.fetchPriority = i === 0 ? 'high' : 'auto';
+  if (i < 2) {
+    img.fetchPriority = 'high';
+    img.src = img.dataset.src;
+    topImages.push(img);
+  } else lowerImages.push(img);
   background.append(img);
-  allImages.push(img);
 }
 positions.forEach(([name,x,y,w,h],i) => {
   const img = new Image();
-  img.src = ORNAMENT_DATA[name];
+  if (y < FIRST_SECTION_END) {
+    img.src = ORNAMENT_TOP_DATA[name];
+    topImages.push(img);
+  } else {
+    img.dataset.ornament = name;
+    lowerImages.push(img);
+  }
   img.alt = '';
   img.className = 'ornament';
   img.loading = 'eager';
@@ -68,28 +81,95 @@ positions.forEach(([name,x,y,w,h],i) => {
     '--duration':`${1.05+(i%5)*.12}s`,
     '--delay':`${Math.min(y/4354*1.4,1.4)+(i%4)*.08}s`});
   ornaments.append(img);
-  allImages.push(img);
 });
 
-async function loadEverything(){
+const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) if (entry.isIntersecting) {
+    entry.target.classList.add('visible');
+    observer.unobserve(entry.target);
+  }
+}, {rootMargin:'0px 0px -10% 0px',threshold:0});
+
+function observeSection(isTop) {
+  document.querySelectorAll('.reveal, .ornament').forEach(element => {
+    if ((element.offsetTop < FIRST_SECTION_END) === isTop) observer.observe(element);
+  });
+}
+
+async function imageReady(img) {
+  if (!img.complete) await new Promise((resolve,reject) => {
+    img.addEventListener('load',resolve,{once:true});
+    img.addEventListener('error',reject,{once:true});
+  });
+  if (!img.naturalWidth) throw Error(img.currentSrc || img.src);
+  if (img.decode) await img.decode();
+}
+
+let restScriptPromise;
+function loadRestScript() {
+  if (!restScriptPromise) restScriptPromise = new Promise((resolve,reject) => {
+    const script = document.createElement('script');
+    script.src = 'ornaments-rest.js';
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.append(script);
+  });
+  return restScriptPromise;
+}
+
+function registerCache() {
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+}
+
+function saveAssetsForNextVisit() {
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+  const urls = [...new Set([...topImages, ...lowerImages]
+    .map(img => img.currentSrc || img.src)
+    .filter(src => src.startsWith(location.origin)))];
+  for (const path of ['style.css','script.js','ornaments-top.js','ornaments-rest.js']) {
+    urls.push(new URL(path, location.href).href);
+  }
+  navigator.serviceWorker.ready.then(registration => {
+    registration.active?.postMessage({type:'CACHE_ASSETS',urls});
+  }).catch(() => {});
+}
+
+async function loadLowerSection() {
+  try {
+    await loadRestScript();
+    for (const img of lowerImages) {
+      img.src = img.dataset.src || ORNAMENT_REST_DATA[img.dataset.ornament];
+    }
+    await Promise.all(lowerImages.map(imageReady));
+    document.documentElement.style.setProperty('--visible-height','4354px');
+    lowerLoader.hidden = true;
+    observeSection(false);
+    saveAssetsForNextVisit();
+  } catch (error) {
+    lowerLoader.children[1].textContent = 'Не удалось загрузить продолжение. Проверьте соединение.';
+    retryLower.hidden = false;
+    console.error(error);
+  }
+}
+
+async function loadFirstSection() {
   retry.hidden = true;
   loading.querySelector('span').textContent = 'Загружаем приглашение…';
   try {
-    await Promise.all([document.fonts.load('30px Zdravaya'),document.fonts.load('17px Boingster')]);
-    await Promise.all(allImages.map(async img => {
-      if (!img.complete) await new Promise((resolve,reject) => {img.addEventListener('load',resolve,{once:true});img.addEventListener('error',reject,{once:true});});
-      if (!img.naturalWidth) throw Error(img.src);
-      if (img.decode) await img.decode();
-    }));
+    await Promise.all([
+      document.fonts.load('30px Zdravaya'),
+      document.fonts.load('17px Boingster'),
+      ...topImages.map(imageReady),
+    ]);
     stage.hidden = false;
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    }, {rootMargin:'0px 0px -10% 0px',threshold:0});
-    document.querySelectorAll('.reveal, .ornament').forEach(element => observer.observe(element));
-    requestAnimationFrame(() => document.body.classList.add('ready'));
+    observeSection(true);
+    requestAnimationFrame(() => {
+      document.body.classList.add('ready');
+      registerCache();
+      setTimeout(loadLowerSection, 0);
+    });
   } catch(error) {
     loading.querySelector('span').textContent = 'Не удалось загрузить приглашение. Проверьте соединение.';
     retry.hidden = false;
@@ -97,4 +177,5 @@ async function loadEverything(){
   }
 }
 retry.addEventListener('click',() => location.reload());
-loadEverything();
+retryLower.addEventListener('click',() => location.reload());
+loadFirstSection();
