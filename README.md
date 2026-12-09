@@ -2,21 +2,23 @@
 
 Откройте `index.html` в браузере либо разместите всю папку на статическом хостинге.
 
-Для именных приглашений изменяйте словарь `INVITATION_CODES` в начале `config.js`. Сайт читает параметр `c`, например `https://gisduck.github.io/wedding-invitation/?c=z4g` покажет «Дорогая Вика!». Если кода нет или его нет в словаре, появится «Дорогой гость!». Код чувствителен к регистру. Остальной текст находится в HTML.
+Для именных приглашений изменяйте словарь `INVITATION_CODES` в начале `config.js`. Сайт читает параметр `c`, например `https://we-will-marry.ru/?c=z4g` покажет «Дорогая Вика!». Если кода нет или его нет в словаре, появится «Дорогой гость!». Код чувствителен к регистру. Остальной текст находится в HTML.
 
 | Гость | Код | Ссылка |
 | --- | --- | --- |
-| Саня | `pmj` | `https://gisduck.github.io/wedding-invitation/?c=pmj` |
-| Даня | `uww` | `https://gisduck.github.io/wedding-invitation/?c=uww` |
-| Вика | `z4g` | `https://gisduck.github.io/wedding-invitation/?c=z4g` |
-| Ваня | `zi7` | `https://gisduck.github.io/wedding-invitation/?c=zi7` |
-| Катя | `rvw` | `https://gisduck.github.io/wedding-invitation/?c=rvw` |
-| Андрей | `kdq` | `https://gisduck.github.io/wedding-invitation/?c=kdq` |
-| Ислам | `vjv` | `https://gisduck.github.io/wedding-invitation/?c=vjv` |
-| Егор | `9u3` | `https://gisduck.github.io/wedding-invitation/?c=9u3` |
-| Амина | `2u4` | `https://gisduck.github.io/wedding-invitation/?c=2u4` |
-| Лида | `uvt` | `https://gisduck.github.io/wedding-invitation/?c=uvt` |
-| Кирилл | `mxg` | `https://gisduck.github.io/wedding-invitation/?c=mxg` |
+| Саня | `pmj` | `https://we-will-marry.ru/?c=pmj` |
+| Даня | `uww` | `https://we-will-marry.ru/?c=uww` |
+| Вика | `z4g` | `https://we-will-marry.ru/?c=z4g` |
+| Ваня | `zi7` | `https://we-will-marry.ru/?c=zi7` |
+| Катя | `rvw` | `https://we-will-marry.ru/?c=rvw` |
+| Андрей | `kdq` | `https://we-will-marry.ru/?c=kdq` |
+| Ислам | `vjv` | `https://we-will-marry.ru/?c=vjv` |
+| Егор | `9u3` | `https://we-will-marry.ru/?c=9u3` |
+| Амина | `2u4` | `https://we-will-marry.ru/?c=2u4` |
+| Лида | `uvt` | `https://we-will-marry.ru/?c=uvt` |
+| Кирилл | `mxg` | `https://we-will-marry.ru/?c=mxg` |
+| Даша | `q8f` | `https://we-will-marry.ru/?c=q8f` |
+| Маша | `n6t` | `https://we-will-marry.ru/?c=n6t` |
 
 Четыре ссылки находятся в начале `config.js` в `WEDDING_LINKS`: `palaceMap` ведёт к Дворцу бракосочетания № 2 в Яндекс Картах, `restaurantMap` — к ресторану Bist. Ссылки `flowers` и `photoChat` пока ведут на `https://google.com`.
 
