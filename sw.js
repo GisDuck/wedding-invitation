@@ -1,5 +1,5 @@
 // Меняйте номер версии, если обновляете оформление или изображения.
-const CACHE_NAME = 'wedding-static-v11';
+const CACHE_NAME = 'wedding-static-v12';
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 const STATIC_FILES = new Set([
   'style.css',

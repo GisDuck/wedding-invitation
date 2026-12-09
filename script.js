@@ -16,22 +16,22 @@ const positions = [
  ['group-36-1',57,1725,31,27],
  ['group-36',46,553,31,27],['group-37',25,871,36,40],
  ['group-40',386,2219,31,27],['group-42',338,2550,40,43],
- ['group-43-1',95,2840,31,27],['group-43',384,2617,31,27],
- ['group-48',3,2946,64,70],['group-49',368,3336,64,70],
- ['group-50',349,3846,64,70],['group-51',15,4229,64,70],
- ['group-52',80,4261,42,46],['group-53',-29,172,124,136],
+ ['group-43-1',95,2930,31,27],['group-43',384,2707,31,27],
+ ['group-48',3,3036,64,70],['group-49',368,3436,64,70],
+ ['group-50',349,3956,64,70],['group-51',15,4339,64,70],
+ ['group-52',80,4371,42,46],['group-53',-29,172,124,136],
  ['group-54',304,22,182,184],
  ['group-56',341,734,25,27],['group-57',63,1001,31,27],
  ['group-58',28,1645,88,89],['group-59',20,1985,131,136],
- ['group-60',344,3030,92,101],['group-61',86,3410,36,39],
- ['group-62',91,3609,31,27],['group-63',409,3826,24,19],
- ['star-1',355,1489,116,158],['star-10',359,2798,49,46],
+ ['group-60',344,3120,92,101],['group-61',86,3510,36,39],
+ ['group-62',91,3719,31,27],['group-63',409,3936,24,19],
+ ['star-1',355,1489,116,158],['star-10',359,2888,49,46],
  ['star-4',302,371,110,104],['star-5',-158,543,118,226],
  ['star-6',420,1691,66,68],['vector-36-1',346,2119,61,66],
  ['vector-36',333,910,108,140],['vector-37',53,643,67,72],
  ['vector-39-1',381,2085,36,39],['vector-39',405,897,36,39],
- ['vector-42',14,2487,80,87],['vector-59',30,3471,56,61],
- ['vector-60',79,1196,25,26],['vector-61',363,3935,56,61]
+ ['vector-42',14,2487,80,87],['vector-59',30,3571,56,61],
+ ['vector-60',79,1196,25,26],['vector-61',363,4045,56,61]
 ];
 
 const background = document.getElementById('background');
@@ -155,7 +155,7 @@ async function loadLowerSection() {
     }
     await loadRestScript();
     let start = FIRST_SECTION_END;
-    for (const end of [2488, 3662, Infinity]) {
+    for (const end of [2488, 3772, Infinity]) {
       const images = lowerImages.filter(img => imageTop(img) >= start && imageTop(img) < end);
       for (const img of images) {
         if (!img.hasAttribute('src')) {
@@ -195,7 +195,7 @@ async function loadFirstSection() {
     requestAnimationFrame(() => {
       document.body.classList.add('ready');
       registerCache();
-      saveAssetsForNextVisit(topImages, ['style.css?v=10','script.js?v=8','ornaments-top.js?v=2']);
+      saveAssetsForNextVisit(topImages, ['style.css?v=11','script.js?v=9','ornaments-top.js?v=2']);
       setTimeout(loadLowerSection, 0);
     });
   } catch(error) {
